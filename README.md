@@ -69,6 +69,12 @@ dsh plugin --profile desktop add --save-exact file:$PWD
 - 回退官方版：`dsh plugin --profile desktop add --save-exact dsh-bookmarks@0.1.5`
   （回退后收藏界面在 0.3.0 上不显示，属官方包限制）。
 
+## 配套改动（不在本仓库）
+
+账号菜单里的「收藏中心」菜单项属于另一个本地私有插件 `dsh-local-market-entry`
+（未发布到 npm），它只负责入口跳转；本仓库只含收藏插件本身。缺少那一条时，
+仍可通过侧栏入口或 `Alt+B` 打开收藏中心。
+
 ## 校验
 
 ```
