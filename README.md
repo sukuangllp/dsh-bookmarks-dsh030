@@ -30,7 +30,7 @@ DSH `0.3.0-rc.1` 上只能靠「精确版本豁免」装上，装好后插件卡
 
 | 位置 | 改动 |
 | --- | --- |
-| `package.json` | `peerDependencies` 增加 `^0.3.0-alpha.1`；`dsh.compatibility.dshReleases` 声明 `0.3.0-rc.1: compatible`；版本号 `0.1.5-local.dsh030.3` |
+| `package.json` | `peerDependencies` 增加 `^0.3.0-alpha.1`；`dsh.compatibility.dshReleases` 声明 `0.3.0-rc.1`、`0.3.0-rc.2: compatible`；版本号 `0.1.5-local.dsh030.3` |
 | `lib/index.js` | 会话读取改用 0.3 读句柄（`open/read/stat/close`），保留旧 `readFrom` 回退；持久化前缀一致性校验改用 `isDeepStrictEqual` |
 | `lib/client.js` | 收藏中心由 `shell.overlay` 覆盖层改为 `main` 面板（`key: bookmarks`），通过 `ctx.layout.selectPanel` 开关 |
 | `lib/client.js` | 侧栏 `sidebar.footer.action` 入口增加 `data-dsh-footer-entry="bookmarks"`，并注入四项页脚入口的对齐样式 |
@@ -51,8 +51,8 @@ dsh plugin --profile desktop add --save-exact file:$PWD/dsh-bookmarks-0.1.5-loca
 dsh plugin --profile desktop add --save-exact file:$PWD
 ```
 
-本包已在 `dsh.compatibility.dshReleases` 里声明 `0.3.0-rc.1: compatible`，
-在 0.3.0-rc.1 上可直接安装，无需 `compatibility.json` 精确豁免
+本包已在 `dsh.compatibility.dshReleases` 里声明 `0.3.0-rc.1`、`0.3.0-rc.2: compatible`，
+在这两个版本上可直接安装，无需 `compatibility.json` 精确豁免
 （0.1.5-local.dsh030.2 及更早的包仍需要）。
 
 ## 数据与回滚
