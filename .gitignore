@@ -1,1 +1,4 @@
 *.tgz
+
+# Versioned GitHub install artifacts
+!releases/*.tgz
