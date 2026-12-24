@@ -10,6 +10,11 @@ test('DSH release compatibility preserves the installed identity', () => {
   for (const rc of [1, 2, 3, 4]) {
     assert.equal(manifest.dsh.compatibility.dshReleases[`0.3.0-rc.${rc}`], 'compatible');
   }
+  const alpha = '0.4.0-alpha.1';
+  assert.equal(manifest.dsh.compatibility.dshReleases[alpha], 'compatible');
+  for (const [name, range] of Object.entries(manifest.peerDependencies)) {
+    if (name.startsWith('@deepseek-ai/dsh-')) assert.ok(range.split(' || ').includes(`^${alpha}`), name);
+  }
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml');
 });
 

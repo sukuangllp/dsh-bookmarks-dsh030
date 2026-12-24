@@ -1,10 +1,10 @@
 # 收藏 · Bookmarks
 
-DeepSeek Harness 的收藏插件 `dsh-bookmarks` 的本地兼容构建，基于官方
-**0.1.5**（MIT），补上 DSH **0.3.0** 的宿主 API 变化，并保留本地一直在用的
+DeepSeek Harness 的收藏插件 `dsh-bookmarks` 的兼容构建，基于官方
+**0.1.5**（MIT），补上 DSH **0.3 / 0.4** 的宿主 API 变化，并保留本地一直在用的
 「侧栏收藏入口 + 收藏中心主面板」形态。
 
-- 版本：`0.1.11`
+- 版本：`0.1.12`
 - 上游：<https://github.com/penguin-oo/dsh-bookmarks>（官方 0.1.5，2025-10 之后未再更新）
 - 许可：MIT，见 `LICENSE`
 - 非官方发布，与上游作者无关；上游支持 0.3 后建议换回官方版本
@@ -30,7 +30,7 @@ DSH `0.3.0-rc.1` 上只能靠「精确版本豁免」装上，装好后插件卡
 
 | 位置 | 改动 |
 | --- | --- |
-| `package.json` | `peerDependencies` 增加 `^0.3.0-alpha.1`；`dsh.compatibility.dshReleases` 声明 `0.3.0-rc.1` 至 `rc.4`；版本号 `0.1.11` |
+| `package.json` | `peerDependencies` 增加 `^0.3.0-alpha.1`；`dsh.compatibility.dshReleases` 声明 `0.3.0-rc.1` 至 `rc.4` 和 `0.4.0-alpha.1`；版本号 `0.1.12` |
 | `lib/index.js` | 会话读取改用 0.3 读句柄（`open/read/stat/close`），保留旧 `readFrom` 回退；持久化前缀一致性校验改用 `isDeepStrictEqual` |
 | `lib/client.js` | 收藏中心由 `shell.overlay` 覆盖层改为 `main` 面板（`key: bookmarks`），通过 `ctx.layout.selectPanel` 开关 |
 | `lib/client.js` | 侧栏 `sidebar.footer.action` 入口增加 `data-dsh-footer-entry="bookmarks"`，并注入四项页脚入口的对齐样式 |
@@ -43,19 +43,19 @@ DSH `0.3.0-rc.1` 上只能靠「精确版本豁免」装上，装好后插件卡
 
 ## 安装
 
-[下载 v0.1.11 安装包](releases/dsh-bookmarks-0.1.11.tgz)。
+[下载 v0.1.12 安装包](releases/dsh-bookmarks-0.1.12.tgz)。
 
 ```bash
 # 或下载已打包的 .tgz，直接用下面的安装命令
 # 从源码打包：
 npm pack
-dsh plugin --profile desktop add --save-exact file:$PWD/dsh-bookmarks-0.1.11.tgz
+dsh plugin --profile desktop add --save-exact file:$PWD/dsh-bookmarks-0.1.12.tgz
 
 # 或直接用本仓库目录
 dsh plugin --profile desktop add --save-exact file:$PWD
 ```
 
-支持 DSH 0.3.0-rc.1 至 rc.4，无需精确版本豁免。插件管理页显示「收藏」/ Bookmarks，安装标识仍为 `dsh-bookmarks`。
+支持 DSH 0.3.0-rc.1 至 rc.4 和 0.4.0-alpha.1，无需精确版本豁免。插件管理页显示「收藏」/ Bookmarks，安装标识仍为 `dsh-bookmarks`。
 
 ## 数据与回滚
 
